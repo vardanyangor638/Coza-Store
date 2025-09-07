@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+</head>
+<style>
+
+
+</style>
+
+<body>
+    <header
+        class="w-full flex bg-white  justify-around items-center p-10 max-md:p-3 max-md:justify-between sticky  top-0 z-10">
+        <a href="#" class="logo flex items-center "><img
+                src="https://preview.colorlib.com/theme/cozastore/images/icons/logo-01.png.webp" alt=""></a>
+        <nav
+            class="mobile-menu max-md:hidden flex justify-start transition-all max-md:bg-slate-900  duration-200 max-md:absolute max-md:top-full max-md:right-0 items-center gap-5">
+            <ul class="menu-desktop list-none max-md:flex-col flex gap-5 justify-center items-center ">
+                <li><a href="#"
+                        class="text-[#333]  text-[18px] hover:text-[#717fe0] font-bold transition-all duration-300">Home</a>
+                </li>
+                <li><a href="#"
+                        class="text-[#333]  text-[18px] hover:text-[#717fe0] font-bold transition-all duration-300">Shop</a>
+                </li>
+                <li><a href="#"
+                        class="text-[#333]  text-[18px] hover:text-[#717fe0] font-bold transition-all duration-300">Features</a>
+                </li>
+                <li><a href="#"
+                        class="text-[#333]  text-[18px] hover:text-[#717fe0] font-bold transition-all duration-300">Blog</a>
+                </li>
+                <li><a href="#"
+                        class="text-[#333]  text-[18px] hover:text-[#717fe0] font-bold transition-all duration-300">About</a>
+                </li>
+                <li><a href="#"
+                        class="text-[#333]  text-[18px] hover:text-[#717fe0] font-bold transition-all duration-300">Contact</a>
+                </li>
+            </ul>
+        </nav>
+        <el-disclosure id="mobile-menu" hidden
+            class="block md:hidden max-md:w-full max-md:absolute max-md:top-full max-md:right-0">
+            <nav
+                class="mobile-menu flex justify-start transition-all max-md:bg-[#717fe0]  max-md:p-3 duration-200  items-center gap-5">
+                <ul
+                    class="menu-desktop max-md:items-start list-none max-md:flex-col flex gap-5 justify-center items-center ">
+                    <li><a href="#"
+                            class="text-[#333]  text-[18px] max-md:text-white hover:text-[#717fe0] font-bold transition-all duration-300">Home</a>
+                    </li>
+                    <li><a href="#"
+                            class="text-[#333]  text-[18px] max-md:text-white hover:text-[#717fe0] font-bold transition-all duration-300">Shop</a>
+                    </li>
+                    <li><a href="#"
+                            class="text-[#333]  text-[18px] max-md:text-white hover:text-[#717fe0] font-bold transition-all duration-300">Features</a>
+                    </li>
+                    <li><a href="#"
+                            class="text-[#333]  text-[18px] max-md:text-white hover:text-[#717fe0] font-bold transition-all duration-300">Blog</a>
+                    </li>
+                    <li><a href="#"
+                            class="text-[#333]  text-[18px] max-md:text-white hover:text-[#717fe0] font-bold transition-all duration-300">About</a>
+                    </li>
+                    <li><a href="#"
+                            class="text-[#333]  text-[18px] max-md:text-white hover:text-[#717fe0] font-bold transition-all duration-300">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </el-disclosure>
+        <nav class="max-md:hidden">
+            <ul class=" flex justify-end items-center gap-4">
+                <li><a href="#"><i
+                            class="fa-solid fa-magnifying-glass hover:text-[#717fe0]  transition-all duration-300 "></i></a>
+                </li>
+                <li><a href="#"><i
+                            class="fa-solid fa-cart-shopping hover:text-[#717fe0]  transition-all duration-300 "></i></a>
+                </li>
+                <li><a href="#"><i
+                            class="fa-regular fa-heart hover:text-[#717fe0]  transition-all duration-300 "></i></a></li>
+            </ul>
+        </nav>
+
+        <div class="flex justify-start items-center gap-3">
+            <nav class="max-md:flex hidden">
+                <ul class=" flex justify-end items-center gap-4">
+                    <li><a href="#"><i
+                                class="fa-solid fa-magnifying-glass hover:text-[#717fe0]  transition-all duration-300 "></i></a>
+                    </li>
+                    <li><a href="#"><i
+                                class="fa-solid fa-cart-shopping hover:text-[#717fe0]  transition-all duration-300 "></i></a>
+                    </li>
+                    <li><a href="#"><i
+                                class="fa-regular fa-heart hover:text-[#717fe0]  transition-all duration-300 "></i></a>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" command="--toggle" commandfor="mobile-menu"
+                class="relative md:hidden inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500">
+                <span class="absolute -inset-0.5"></span>
+                <span class="sr-only">Open main menu</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon"
+                    aria-hidden="true" class="size-6 in-aria-expanded:hidden">
+                    <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon"
+                    aria-hidden="true" class="size-6 not-in-aria-expanded:hidden">
+                    <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        </div>
+    </header>
+    <main class="w-full h-auto  ">
+        <div
+            class=" w-full h-screen p-6 flex justify-start max-md:h-[500px] items-center bg-[url(https://coza-eco.netlify.app/image/s2.webp)] bg-cover bg-center">
+
+            <div class=" flex justify-center  items-start flex-col gap-6 ">
+                <span class="text-3xl">Women Collection 2018 </span>
+                <h2 class="text-8xl max-md:text-5xl font-[inherit] font-bold">New Season </h2>
+                <button
+                    class="w-[161px] h-[46px] bg-[#717fe0] text-white rounded-3xl hover:bg-black transition-all duration-300 cursor-pointer font-bold">Shop
+                    Now</button>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="w-[100%] max-xl:w-full m-auto h-auto p-6 flex justify-center items-center gap-7 max-lg:flex-wrap">
+            <div
+                class="w-[400px] h-[auto] relative border border-gray-300   flex justify-center items-center max-lg:w-[100%] ">
+                <img src="https://themewagon.github.io/cozastore/images/banner-01.jpg" alt="">
+                <div
+                    class="absolute size-full group transition-all duration-200 bg-transparent hover:bg-[#717fe0ad] inset-0 flex justify-start p-12 items-start flex-col gap-3  ">
+                    <span class="text-3xl font-bold group-hover:text-white transition-all duration-200">Women</span>
+                    <span
+                        class="text-[14px] group-hover:text-white transition-all duration-200 max-lg:text-[20px]">Spring
+                        2018</span>
+                    <a class="  scale-0 transition-all duration-200 group-hover:scale-100 text-white translate-y-18"
+                        href="#">Shop Now</a>
+                </div>
+            </div>
+
+
+            <div
+                class="w-[400px]  h-[auto]  relative border border-gray-300  flex justify-center items-center max-lg:w-[100%] ">
+                <img src="https://themewagon.github.io/cozastore/images/banner-02.jpg" alt="">
+                <div
+                    class="absolute size-full group transition-all duration-200 bg-transparent hover:bg-[#717fe0ad] inset-0  flex justify-start p-12 items-start flex-col gap-3 ">
+                    <span class="text-3xl font-bold group-hover:text-white transition-all duration-200">Man</span>
+                    <span
+                        class="text-[14px] group-hover:text-white transition-all duration-200 max-lg:text-[20px]">Spring
+                        2018</span>
+                    <a class=" scale-0 transition-all duration-200 group-hover:scale-100 text-white translate-y-18"
+                        href="#">Shop Now</a>
+                </div>
+            </div>
+
+
+
+            <div
+                class="w-[400px]  h-[auto] relative border border-gray-300   flex justify-center items-center  max-lg:w-[100%] ">
+                <img src="https://themewagon.github.io/cozastore/images/banner-03.jpg" alt="">
+                <div
+                    class="absolute size-full group transition-all duration-200 bg-transparent hover:bg-[#717fe0ad] inset-0 flex justify-start p-12 items-start flex-col gap-3 ">
+                    <span
+                        class="text-3xl font-bold group-hover:text-white transition-all duration-200">Accessories</span>
+                    <span class="text-[14px] group-hover:text-white transition-all duration-200 max-lg:text-[20px]">New
+                        Trend</span>
+                    <a class=" scale-0 transition-all duration-200 group-hover:scale-100 text-white translate-y-18"
+                        href="#">Shop Now</a>
+                </div>
+            </div>
+
+
+        </div>
+
+
+        <div class="w-[100%] m-auto  h-auto flex gap-3 p-3 flex-col    ">
+            <h1 class="text-4xl ml-3 font-bold ">Product Overview</h1>
+            <div class=" w-full h-auto justify-between flex flex-wrap items-start text-base text-[#888] gap-[15px]  ">
+                <ul class=" w-auto flex justify-center max-md:flex-wrap items-center gap-4 text-base text-[#888] ">
+                    <li><button
+                            class=" hover:text-black transition-all duration-200  cursor-pointer relative py-2 px-3 group "><span
+                                class="absolute top-full w-full transition-all duration-200
+            h-[1px] group-hover:w-full left-0 bg-black"></span>All Products</button></li>
+                    <li><button
+                            class=" hover:text-black transition-all duration-200 cursor-pointer relative py-2 px-3 group "><span
+                                class="absolute top-full w-0 transition-all duration-200
+            h-[1px] group-hover:w-full left-0 bg-black"></span>Women</button></li>
+                    <li><button
+                            class=" hover:text-black transition-all duration-200 cursor-pointer relative py-2 px-3 group "><span
+                                class="absolute top-full w-0 transition-all duration-200
+            h-[1px] group-hover:w-full left-0 bg-black"></span>Man</button></li>
+                    <li><button
+                            class=" hover:text-black transition-all duration-200 cursor-pointer relative py-2 px-3 group "><span
+                                class="absolute top-full w-0 transition-all duration-200
+            h-[1px] group-hover:w-full left-0 bg-black"></span>Bag</button></li>
+                    <li><button
+                            class=" hover:text-black transition-all duration-200 cursor-pointer relative py-2 px-3 group "><span
+                                class="absolute top-full w-0 transition-all duration-200
+            h-[1px] group-hover:w-full left-0 bg-black"></span>Shoes</button></li>
+                    <li><button
+                            class=" hover:text-black transition-all duration-200 cursor-pointer relative py-2 px-3 group "><span
+                                class="absolute top-full w-0 transition-all duration-200
+            h-[1px] group-hover:w-full left-0 bg-black"></span>Watches</button></li>
+                </ul>
+                <div class=" flex justify-center items-center gap-8  ">
+                    <button
+                        class="border w-[94px] h-[40px] flex justify-center group items-center gap-2 border-gray-400 cursor-pointer text-[#888] hover:bg-[#7180e0] hover:text-white transition-all duration-200  ">
+                        <i
+                            class="fa-solid transition-all duration-200 group-hover:text-white fa-filter text-black"></i>Filter</button>
+
+                    <button
+                        class="border w-[111px] h-[40px] flex justify-center group items-center gap-2 border-gray-400 cursor-pointer text-[#888] hover:bg-[#7180e0] hover:text-white  transition-all duration-200 ">
+                        <i
+                            class="fa-solid fa-magnifying-glass text-black transition-all duration-200 group-hover:text-white"></i>Search</button>
+                </div>
+
+            </div>
+
+
+
+
+
+            <div
+                class="product_box w-[100%] m-auto h-auto flex justify-center items-center gap-3 flex-wrap text-[#999] text-[14px] ">
+                <div class="w-[320px] h-auto max-lg:w-[240px] max-md:w-[300px] max-sm:w-full  ">
+                    <div
+                        class="w-[100%] group h-[400px] flex justify-center items-center relative overflow-hidden max-sm:h-[600px] ">
+                        <img src="https://themewagon.github.io/cozastore/images/product-01.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Esprit Ruffle Shirt</h3>
+                            <span class="text-[#666]">$16.64</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px] max-md:w-[300px] max-sm:w-full  ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-02.jpg" alt="">
+
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Herschel supply</h3>
+                            <span class="text-[#666]">$35.31</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px] max-md:w-[300px] max-sm:w-full  ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-03.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Only Check Trouser</h3>
+                            <span class="text-[#666]">$25.50</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px] max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-04.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Classic Trench Coat</h3>
+                            <span class="text-[#666]">$75.00</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px] max-md:w-[300px] max-sm:w-full    ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-05.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Front Pocket Jumper</h3>
+                            <span class="text-[#666]">$34.75</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px] max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-06.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Vintage Inspired Classic</h3>
+                            <span class="text-[#666]">$93.20</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px] max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-07.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Shirt in Stretch Cotton</h3>
+                            <span class="text-[#666]">$52.66</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-08.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Pieces Metallic Printed</h3>
+                            <span class="text-[#666]">$18.96</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-09.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Square Neck Back</h3>
+                            <span class="text-[#666]">$29.64</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px] max-sm:w-full    ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-10.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Converse All Star Hi Plimsolls</h3>
+                            <span class="text-[#666]">$75.00</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-11.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Femme T-Shirt In Stripe</h3>
+                            <span class="text-[#666]">$25.85</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px]  max-sm:w-full  ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-12.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Herschel supply</h3>
+                            <span class="text-[#666]">$63.16
+                            </span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-13.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Herschel supply</h3>
+                            <span class="text-[#666]">$63.15</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-14.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>T-Shirt with Sleeve</h3>
+                            <span class="text-[#666]">$18.49</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px]  max-sm:w-full  ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-15.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Pretty Little Thing</h3>
+                            <span class="text-[#666]">$54.79</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-[320px] h-auto max-lg:w-[240px]  max-md:w-[300px] max-sm:w-full   ">
+                    <div
+                        class="w-[100%] h-[400px] group flex justify-center items-center relative overflow-hidden max-sm:h-[600px]">
+                        <img src="https://themewagon.github.io/cozastore/images/product-16.jpg" alt="">
+                        <button class="py-2 px-4 rounded-[30px] cursor-pointer text-xl border-none bg-white absolute top-full transition-all duration-400
+                        text-black hover:text-white hover:bg-black
+                        group-hover:top-[70%]">Quick View</button>
+                    </div>
+                    <div class="flex justify-between items-center ">
+                        <div>
+                            <h3>Mini Silver Mesh Watch</h3>
+                            <span class="text-[#666]">$86.85</span>
+                        </div>
+                        <button><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="w-full py-[100px] flex justify-center items-center ">
+                    <a href="#"
+                        class="text-black bg-[#e6e6e6] py-2 px-4 rounded-[30px] text-xl hover:text-[#e6e6e6] hover:bg-black transition-all duration-300">Load
+                        More</a>
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+    </main>
+    <footer class=" w-[100%] h-auto flex bg-[#222] text-white justify-center items-center flex-col p-[20px] ">
+        <div class="flex gap-[50px] flex-wrap ">
+            <div class=" flex flex-col ">
+                <h4 class="py-3">Categories</h4>
+                <ul class=" text-[#888] leading-[30px] ">
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">Men</li>
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">Women</li>
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">Shoes</li>
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">Watches</li>
+
+                </ul>
+            </div>
+            <div class=" flex flex-col ">
+                <h4 class="py-3">Help</h4>
+                <ul class=" text-[#888] leading-[30px] ">
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">Track Order</li>
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">Returns</li>
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">Shipping</li>
+                    <li class="hover:text-[#007bff] transition-all duration-300 ">FAQs</li>
+
+                </ul>
+
+            </div>
+            <div class=" flex flex-col ">
+                <h4 class="py-3">GET IN TOUCH</h4>
+
+                <ul class=" text-[#888] leading-[30px]  hover: ">
+                    <li>Any questions? Let us know in store at 8th floor,<br> 379 Hudson St, New York, NY 10018 <br> or
+                        call us on (+1) 96 716 6879
+                    </li>
+                    <li class=" ">
+                        <a href="#"><i
+                                class="fa-brands fa-facebook-f  hover:text-[#007bff] transition-all duration-300 "></i></a>
+                        <a href="#"><i
+                                class="fa-brands fa-instagram  hover:text-[#007bff] transition-all duration-300 "></i></a>
+                        <a href="#"><i
+                                class="fa-brands fa-pinterest  hover:text-[#007bff] transition-all duration-300 "></i></a>
+                    </li>
+
+
+                </ul>
+            </div>
+            <div class=" flex flex-col ">
+                <h4 class="py-3">Newsletter</h4>
+
+                <ul class="text-[#888] leading-[30px] ">
+                    <li>email@example.com</li>
+                    <li><button
+                            class=" w-[180px] h-[50px] bg-[#717fe0] text-white rounded-[23px] hover:bg-white  hover:text-[#717fe0] transition-all duration-300 cursor-pointer font-bold">Subscribe</button>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex flex-col  gap-6 p-[40px_0_20px_0]">
+            <ul class="flex justify-center  gap-2 items-center">
+                <li><a href=""><img src="http://themewagon.github.io/cozastore/images/icons/icon-pay-01.png" alt=""></a>
+                </li>
+                <li><a href=""><img src="https://themewagon.github.io/cozastore/images/icons/icon-pay-02.png"
+                            alt=""></a></li>
+                <li><a href=""><img src="https://themewagon.github.io/cozastore/images/icons/icon-pay-03.png"
+                            alt=""></a></li>
+                <li><a href=""><img src="https://themewagon.github.io/cozastore/images/icons/icon-pay-04.png"
+                            alt=""></a></li>
+                <li><a href=""><img src="https://themewagon.github.io/cozastore/images/icons/icon-pay-05.png"
+                            alt=""></a></li>
+            </ul>
+            <h4>Copyright ©2025 All rights reserved | Made with by Colorlib & distributed by ThemeWagon</h4>
+        </div>
+    </footer>
+</body>
+
+</html>
